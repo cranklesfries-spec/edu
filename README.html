@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            /* Yellow polka dot background */
+            background-color: #ffeb3b;
+            background-image: radial-gradient(#ffffff 20%, transparent 20%);
+            background-position: 0 0, 25px 25px;
+            background-size: 50px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button {
+            width: 90%;
+            max-width: 400px;
+            height: 100px;
+            font-size: 28px;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            cursor: pointer;
+            border: 4px solid #333;
+            border-radius: 15px;
+            background: white;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="openCloaked()">Open Math Classwork</button>
+
+<script>
+    function openCloaked() {
+        const newWin = window.open("about:blank", "_blank");
+        if (newWin) {
+            newWin.document.open();
+            newWin.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Classes</title>
+                    <link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/classroom/favicon.png">
+                    <style>
+                        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+                        iframe { width: 100%; height: 100%; border: none; }
+                    </style>
+                </head>
+                <body>
+                    <iframe src="https://frogiesarcade.win"></iframe>
+                    <script>
+                        window.addEventListener('keydown', function(e) {
+                            if (e.key.toLowerCase() === 'q') {
+                                window.location.replace("https://www.google.com");
+                            }
+                        });
+                    <\/script>
+                </body>
+                </html>
+            `);
+            newWin.document.close();
+        } else {
+            alert("Pop-up blocked! Click the icon in your address bar to allow pop-ups.");
+        }
+    }
+</script>
+
+</body>
+</html>
